@@ -38,6 +38,7 @@ public struct RSSFeedItem {
     title: String? = nil,
     link: String? = nil,
     description: String? = nil,
+    thumbnail: String? = nil,
     markdown: String? = nil,
     author: String? = nil,
     categories: [RSSFeedCategory]? = nil,
@@ -58,6 +59,7 @@ public struct RSSFeedItem {
     self.title = title
     self.link = link
     self.description = description
+    self.thumbnail = thumbnail
     self.markdown = markdown
     self.author = author
     self.categories = categories
@@ -94,6 +96,9 @@ public struct RSSFeedItem {
   /// week was about the way that the arrival of the stars at the Palazzo del
   /// Cinema was being staged.
   public var description: String?
+
+  /// A publisher-declared cover in the unnamespaced <thumbnail> extension.
+  public var thumbnail: String?
 
   /// The markdown content for the item.
   ///
@@ -277,6 +282,7 @@ extension RSSFeedItem: Codable {
     case title
     case link
     case description
+    case thumbnail
     case markdown = "source:markdown"
     case author
     case category
@@ -301,6 +307,7 @@ extension RSSFeedItem: Codable {
     title = try container.decodeIfPresent(String.self, forKey: CodingKeys.title)
     link = try container.decodeIfPresent(String.self, forKey: CodingKeys.link)
     description = try container.decodeIfPresent(String.self, forKey: CodingKeys.description)
+    thumbnail = try container.decodeIfPresent(String.self, forKey: CodingKeys.thumbnail)
     markdown = try container.decodeIfPresent(String.self, forKey: CodingKeys.markdown)
     author = try container.decodeIfPresent(String.self, forKey: CodingKeys.author)
     categories = try container.decodeIfPresent([RSSFeedCategory].self, forKey: CodingKeys.category)
@@ -328,6 +335,7 @@ extension RSSFeedItem: Codable {
     try container.encodeIfPresent(title, forKey: CodingKeys.title)
     try container.encodeIfPresent(link, forKey: CodingKeys.link)
     try container.encodeIfPresent(description, forKey: CodingKeys.description)
+    try container.encodeIfPresent(thumbnail, forKey: CodingKeys.thumbnail)
     try container.encodeIfPresent(markdown, forKey: CodingKeys.markdown)
     try container.encodeIfPresent(author, forKey: CodingKeys.author)
     try container.encodeIfPresent(categories, forKey: CodingKeys.category)
